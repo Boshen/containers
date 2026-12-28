@@ -1,7 +1,7 @@
 /**
  * Basic types for the container implementation
  */
-import { type DurableObject } from 'cloudflare:workers';
+import type { DurableObject } from 'cloudflare:workers';
 
 /**
  * ContainerStartOptions as they come from worker types

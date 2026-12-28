@@ -292,11 +292,11 @@ class ContainerState {
       }
     }
 
-    return this.status!;
+    return this.status;
   }
 
   private async setStatusAndupdate(status: State['status']) {
-    this.status = { status: status, lastChange: Date.now() };
+    this.status = { status, lastChange: Date.now() };
     await this.update();
   }
 
@@ -539,7 +539,7 @@ export class Container<Env = Cloudflare.Env> extends DurableObject<Env> {
     this.state = new ContainerState(this.ctx.storage);
 
     const persistedOutboundConfiguration = this.restoreOutboundConfiguration();
-    this.ctx.blockConcurrencyWhile(async () => {
+    void this.ctx.blockConcurrencyWhile(async () => {
       // First thing, schedule the next alarms. Also yields a microtask
       // so subclass class-field initializers (e.g. `sleepAfter = "2h"`)
       // run before renewActivityTimeout reads `this.sleepAfter`.
@@ -1114,7 +1114,7 @@ export class Container<Env = Cloudflare.Env> extends DurableObject<Env> {
 
       return {
         taskId: id,
-        callback: callback,
+        callback,
         payload: payload as T,
         time: timestamp,
         type: 'scheduled',
@@ -1134,7 +1134,7 @@ export class Container<Env = Cloudflare.Env> extends DurableObject<Env> {
 
       return {
         taskId: id,
-        callback: callback,
+        callback,
         payload: payload as T,
         delayInSeconds: when,
         time,
@@ -1342,8 +1342,10 @@ export class Container<Env = Cloudflare.Env> extends DurableObject<Env> {
     let portValue = this.defaultPort;
 
     if (request.headers.has('cf-container-target-port')) {
-      const portFromHeaders = parseInt(request.headers.get('cf-container-target-port') ?? '');
-      if (isNaN(portFromHeaders)) {
+      const portFromHeaders = Number.parseInt(
+        request.headers.get('cf-container-target-port') ?? ''
+      );
+      if (Number.isNaN(portFromHeaders)) {
         throw new Error('port value from switchPort is not a number');
       } else {
         portValue = portFromHeaders;
@@ -1791,7 +1793,7 @@ export class Container<Env = Cloudflare.Env> extends DurableObject<Env> {
 
       this.renewActivityTimeout();
       const handleError = async () => {
-        const err = await this.monitor?.catch(err => err as Error);
+        const err = await this.monitor?.catch((err: unknown) => err as Error);
 
         if (typeof err === 'number') {
           const toThrow = new Error(
@@ -2058,7 +2060,7 @@ export class Container<Env = Cloudflare.Env> extends DurableObject<Env> {
     if (!this.container.running) {
       await this.syncPendingStoppedEvents();
 
-      if (resultForMinTime.length == 0) {
+      if (resultForMinTime.length === 0) {
         await this.ctx.storage.deleteAlarm();
       } else {
         await this.ctx.storage.setAlarm(minTimeFromSchedules);
@@ -2158,7 +2160,7 @@ export class Container<Env = Cloudflare.Env> extends DurableObject<Env> {
       return [];
     }
 
-    return result.map(this.toSchedule<T>);
+    return result.map(schedule => this.toSchedule<T>(schedule));
   }
 
   private toSchedule<T = string>(schedule: ScheduleSQL): Schedule<T> {

@@ -1,7 +1,8 @@
 import { describe, expect, test as baseTest, vi } from 'vitest';
 import { Container } from '../lib/container';
 import { getRandom } from '../lib/utils';
-import { MockWebSocket, test, webSocketPairSpy, type MockCtx } from './fixtures';
+import type { MockCtx, MockWebSocket } from './fixtures';
+import { test, webSocketPairSpy } from './fixtures';
 
 describe('Container', () => {
   test('should initialize with default values', ({ container }) => {
@@ -190,7 +191,7 @@ describe('Container', () => {
     let resolveFirstMonitor: () => void = () => undefined;
     mockCtx.container.monitor
       .mockReturnValueOnce(
-        new Promise(resolve => {
+        new Promise<void>(resolve => {
           resolveFirstMonitor = resolve;
         })
       )
@@ -570,7 +571,7 @@ describe('HTTPS interception runtime guard', () => {
   // partially intercepted.
   test('leaves no partial interception applied when the guard trips', async ({ mockCtx }) => {
     class PartialInterceptionContainer extends Container {
-      interceptHttps = true;
+      override interceptHttps = true;
     }
     PartialInterceptionContainer.outboundByHost = {
       'api.example.com': () => new Response('ok'),
