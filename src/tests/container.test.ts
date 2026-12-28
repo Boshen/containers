@@ -396,6 +396,30 @@ describe('Container', () => {
     );
   });
 
+  test('containerFetch should surface a failed response body without an unhandled rejection', async ({
+    mockCtx,
+    container,
+  }) => {
+    vi.stubGlobal('IdentityTransformStream', TransformStream);
+    const body = new ReadableStream({
+      pull(controller) {
+        controller.error(new Error('Network connection lost.'));
+      },
+    });
+    mockCtx.container.running = true;
+    mockCtx.storage.get.mockResolvedValue({ status: 'healthy', lastChange: Date.now() });
+    mockCtx.container.getTcpPort.mockReturnValue({
+      fetch: vi.fn().mockResolvedValue({ status: 200, webSocket: null, body }),
+    });
+
+    // Vitest fails the run if the pipe leaves an unhandled rejection behind.
+    const response = await container.containerFetch('/download');
+
+    await expect(response.text()).rejects.toThrow('Network connection lost.');
+    // @ts-expect-error - inflightRequests is private
+    await vi.waitFor(() => expect(container.inflightRequests).toBe(0));
+  });
+
   test('containerFetch should return 429 when startup is rate limited', async ({ container }) => {
     const mockRequest = new Request('https://example.com/test', { method: 'GET' });
     using startSpy = vi
