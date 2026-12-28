@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { describe, expect } from 'vitest';
+import { describe, expect } from 'vite-plus/test';
 import WebSocket from 'ws';
 import { test } from '../../test-helpers';
 

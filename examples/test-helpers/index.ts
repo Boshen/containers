@@ -3,7 +3,7 @@ import { execSync, spawn } from 'node:child_process';
 import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test as baseTest } from 'vitest';
+import { test as baseTest } from 'vite-plus/test';
 
 export interface WranglerDevOptions {
   cwd?: string;

@@ -131,8 +131,8 @@ await this.schedule(new Date('2026-01-01'), 'myCallback'); // specific time
 pnpm build             # tsc compile to dist/
 pnpm typecheck         # type check without emitting
 pnpm typecheck:all     # root + every example
-pnpm lint              # eslint
-pnpm format            # prettier
+pnpm lint              # oxlint (vp lint), type-aware
+pnpm format            # oxfmt (vp fmt)
 pnpm test              # runs integration tests in each examples/*/test directory
 pnpm test:unit         # runs unit tests in src/tests/
 ```

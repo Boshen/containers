@@ -1,4 +1,4 @@
-import { describe, expect, test as baseTest, vi } from 'vitest';
+import { describe, expect, test as baseTest, vi } from 'vite-plus/test';
 import { Container } from '../lib/container';
 import { getRandom } from '../lib/utils';
 import type { MockCtx, MockWebSocket } from './fixtures';

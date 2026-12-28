@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { describe, expect } from 'vitest';
+import { describe, expect } from 'vite-plus/test';
 import { test } from '../../test-helpers';
 
 const fetchOrTimeout = async (fetchPromise: Promise<Response>, timeoutMs: number) => {

@@ -17,7 +17,7 @@
 // produces, with mocked storage that yields a microtask on every
 // operation (the same shape real DO storage has).
 
-import { describe, expect } from 'vitest';
+import { describe, expect } from 'vite-plus/test';
 import { test } from './fixtures';
 
 describe('Container concurrent-start race (issue #173)', () => {

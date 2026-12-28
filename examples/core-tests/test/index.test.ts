@@ -1,6 +1,6 @@
 import type { State } from '@cloudflare/containers';
 import { randomUUID } from 'node:crypto';
-import { describe, expect, vi } from 'vitest';
+import { describe, expect, vi } from 'vite-plus/test';
 import { test } from '../../test-helpers';
 
 describe('core functionality', () => {

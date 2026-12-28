@@ -1,7 +1,0 @@
-node_modules
-dist
-pnpm-lock.yaml
-**/worker-configuration.d.ts
-**/.wrangler
-.changeset
-CHANGELOG.md

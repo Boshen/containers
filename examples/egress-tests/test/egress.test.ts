@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { describe, expect, vi } from 'vitest';
+import { describe, expect, vi } from 'vite-plus/test';
 import { test, WranglerDevRunner } from '../../test-helpers';
 
 /**

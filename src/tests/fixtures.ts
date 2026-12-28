@@ -1,4 +1,4 @@
-import { test as baseTest, vi } from 'vitest';
+import { test as baseTest, vi } from 'vite-plus/test';
 import { Container } from '../lib/container';
 
 type EventHandler = (event: unknown) => void;
@@ -28,7 +28,7 @@ export const webSocketPairSpy = vi.fn(function WebSocketPair() {
 
 vi.stubGlobal('WebSocketPair', webSocketPairSpy);
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+// oxlint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export function makeMockCtx() {
   const ctx = {
     storage: {
