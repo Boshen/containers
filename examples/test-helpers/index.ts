@@ -218,7 +218,7 @@ export class WranglerDevRunner {
  * after the test resolves, regardless of pass/fail.
  *
  * Use it via the `test` re-export from this module instead of importing
- * `test` from `vitest` directly:
+ * `test` from `vite-plus/test` directly:
  *
  *   import { test } from '../../test-helpers';
  *   test('my test', async ({ runner }) => {
