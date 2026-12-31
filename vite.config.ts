@@ -18,7 +18,8 @@ export default defineConfig({
   run: {
     tasks: {
       // `pnpm build` runs this. The output comes from the cache when no input changed.
-      pack: { command: 'vp pack' },
+      // `vp pack` does not fail on type errors, as `tsc` did, so check types first.
+      pack: { command: ['vp check --no-fmt --no-lint', 'vp pack'] },
     },
   },
   test: {
