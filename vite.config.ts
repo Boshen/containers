@@ -33,8 +33,14 @@ export default defineConfig({
     rules: {
       // Carried over from the previous ESLint config; the preset does not set these.
       'eslint/no-unassigned-vars': 'error',
+      'eslint/no-unused-vars': [
+        'error',
+        // Oxlint ignores a `_` prefix by default. `^$` matches no name, so those are reported too.
+        { args: 'after-used', argsIgnorePattern: '^$', varsIgnorePattern: '^$' },
+      ],
       'eslint/no-unused-expressions': ['error', { allowTaggedTemplates: true }], // this.sql`...`
       'typescript/explicit-module-boundary-types': 'warn',
+      'typescript/no-namespace': 'error',
       'typescript/no-this-alias': 'error',
 
       // Style only. Enabling these touches many lines and conflicts with open pull requests.
@@ -66,6 +72,7 @@ export default defineConfig({
       {
         files: ['src/tests/**'],
         rules: {
+          'typescript/no-explicit-any': 'error', // The preset turns this off in tests.
           'unicorn/consistent-function-scoping': 'off', // Test classes and helpers stay local.
         },
       },
