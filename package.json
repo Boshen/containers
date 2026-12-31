@@ -7,16 +7,16 @@
     "url": "git+https://github.com/cloudflare/containers.git"
   },
   "scripts": {
-    "build": "tsc -p .",
+    "build": "vp run pack",
     "check": "vp check",
     "check:fix": "vp check --fix",
     "typecheck": "vp check --no-fmt --no-lint",
-    "typecheck:examples": "pnpm --recursive --sequential --filter \"./examples/*\" run typecheck",
-    "typecheck:all": "pnpm run typecheck && pnpm run typecheck:examples",
+    "typecheck:examples": "vp run pack && vp run --filter \"./examples/*\" cf-typegen && vp exec --filter \"./examples/*\" -- tsc --noEmit",
+    "typecheck:all": "vp run typecheck && vp run typecheck:examples",
     "lint": "vp lint",
     "format": "vp fmt .",
     "format:check": "vp fmt --check .",
-    "test": "pnpm test:unit && pnpm --recursive --sequential --filter \"./examples/*\" run test",
+    "test": "vp run test:unit && vp run --concurrency-limit 1 --filter \"./examples/*\" test",
     "test:unit": "vp test run src/tests"
   },
   "exports": {
