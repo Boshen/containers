@@ -129,6 +129,8 @@ await this.schedule(new Date('2026-01-01'), 'myCallback'); // specific time
 
 ```bash
 pnpm build             # tsc compile to dist/
+pnpm check             # vp check: format, lint and type check
+pnpm check:fix         # fixes formatting and lint
 pnpm typecheck         # type check without emitting
 pnpm typecheck:all     # root + every example
 pnpm lint              # oxlint (vp lint), type-aware
