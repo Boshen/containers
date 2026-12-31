@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit",
     "pretest": "pnpm --workspace-root run build && pnpm run cf-typegen",
     "test": "vp test run",
-    "test:watch": "vp test"
+    "test:watch": "vp test watch"
   },
   "devDependencies": {
     "@types/node": "catalog:",
