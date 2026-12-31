@@ -128,7 +128,7 @@ await this.schedule(new Date('2026-01-01'), 'myCallback'); // specific time
 ## Development
 
 ```bash
-pnpm build             # tsc compile to dist/
+pnpm build             # vp pack to dist/, one file per module
 pnpm check             # vp check: format, lint and type check
 pnpm check:fix         # fixes formatting and lint
 pnpm typecheck         # type check without emitting

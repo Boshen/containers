@@ -2,9 +2,23 @@ import cloudflare from '@cloudflare/oxlint-config/vite-plus';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+  pack: {
+    // One file per module, as published before.
+    entry: ['src/index.ts', 'src/lib/*.ts', 'src/types/*.ts'],
+    unbundle: true,
+    format: 'esm',
+    platform: 'neutral',
+    deps: { neverBundle: ['cloudflare:workers'] },
+    target: 'esnext',
+    sourcemap: true,
+    dts: { sourcemap: false },
+    // The package has no `type` field, so the default would be `.mjs`.
+    outExtensions: () => ({ js: '.js', dts: '.d.ts' }),
+  },
   run: {
     tasks: {
-      pack: { command: 'tsc -p .' },
+      // `pnpm build` runs this. The output comes from the cache when no input changed.
+      pack: { command: 'vp pack' },
     },
   },
   test: {
