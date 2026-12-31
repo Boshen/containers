@@ -22,13 +22,17 @@ jobs:
           token: ${{ secrets.GH_ACCESS_TOKEN }}
           fetch-depth: 0
 
-      - name: Setup pnpm and Node.js
-        uses: pnpm/setup@v2
+      # Node.js and pnpm versions come from package.json.
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          cache: true
+          run-install: false
+
+      - name: Install dependencies
+        run: vp install --frozen-lockfile
 
       - name: Build Package
-        run: pnpm build
+        run: vp run build
 
       - name: Create Version PR or Publish to NPM
         id: changesets
