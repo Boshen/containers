@@ -16,19 +16,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Setup pnpm and Node.js
-        uses: pnpm/setup@v2
+      # Node.js and pnpm versions come from package.json.
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           cache: true
+          run-install: false
+
+      - name: Install dependencies
+        run: vp install --frozen-lockfile
 
       - name: Check (lint, format, typecheck)
-        run: pnpm check
+        run: vp check
 
       - name: Typecheck examples
-        run: pnpm typecheck:examples
+        run: vp run typecheck:examples
 
       - name: Unit tests
-        run: pnpm test:unit
+        run: vp run test:unit
 
   examples-integration-tests:
     name: Examples integration tests
@@ -38,11 +43,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Setup pnpm and Node.js
-        uses: pnpm/setup@v2
+      # Node.js and pnpm versions come from package.json.
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           cache: true
+          run-install: false
+
+      - name: Install dependencies
+        run: vp install --frozen-lockfile
 
       - name: Run integration tests in each example
-        run: pnpm test
+        run: vp run test
         timeout-minutes: 15
